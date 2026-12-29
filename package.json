@@ -1,0 +1,32 @@
+{
+  "name": "holocad",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "start": "npm run build && npm run preview",
+    "setup": "node scripts/setup-mediapipe.mjs",
+    "setup:voice": "node scripts/setup-voice.mjs",
+    "predev": "npm run setup",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prebuild": "npm run setup",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.4.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "eecircuit-engine": "^2.1.0",
+    "manifold-3d": "^4.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
